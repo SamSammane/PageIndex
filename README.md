@@ -189,6 +189,45 @@ python3 run_pageindex.py --md_path /path/to/your/document.md
 > Note: in this function, we use "#" to determine node heading and their levels. For example, "##" is level 2, "###" is level 3, etc. Make sure your markdown file is formatted correctly. If your Markdown file was converted from a PDF or HTML, we don't recommend using this function, since most existing conversion tools cannot preserve the original hierarchy. Instead, use our [PageIndex OCR](https://pageindex.ai/blog/ocr), which is designed to preserve the original hierarchy, to convert the PDF to a markdown file and then use this function.
 </details>
 
+### 4. Autonomous Mode (Batch & Watch)
+
+PageIndex can run autonomously to process entire directories of documents — either as a one-time batch or as a continuous watcher that picks up new files automatically.
+
+**Batch process** all files in a directory:
+```bash
+python3 run_autonomous.py --batch /path/to/docs/
+```
+
+**Watch** a directory for new or modified files (runs continuously):
+```bash
+python3 run_autonomous.py --watch /path/to/docs/
+```
+
+<details>
+<summary><strong>Autonomous mode options</strong></summary>
+<br>
+
+```
+--output DIR          Output directory for results (default: ./results)
+--interval SECONDS    Poll interval for watch mode (default: 30)
+--file-type TYPE      File types to process: all, pdf, markdown (default: all)
+--model MODEL         OpenAI model to use (default: gpt-4o-2024-11-20)
+--if-add-node-id      Add node ID (yes/no, default: yes)
+--if-add-node-summary Add node summary (yes/no, default: yes)
+--if-add-doc-description Add doc description (yes/no, default: no)
+--if-add-node-text    Add text to nodes (yes/no, default: no)
+```
+
+Examples:
+```bash
+# Watch for only PDFs, checking every 60 seconds
+python3 run_autonomous.py --watch ./inbox/ --file-type pdf --interval 60
+
+# Batch process markdown files to a custom output directory
+python3 run_autonomous.py --batch ./docs/ --file-type markdown --output ./parsed/
+```
+</details>
+
 <!-- 
 # ☁️ Improved Tree Generation with PageIndex OCR
 
